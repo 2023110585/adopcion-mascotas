@@ -12,7 +12,7 @@
 | `/admin/solicitudes` | admin.solicitudes.index | ❌ → login | 🚫 403 | ✅ | Admin\SolicitudController |
 | `/admin/entrevistas` (+ `/programar`) | admin.entrevistas.* | ❌ → login | 🚫 403 | ✅ | Admin\EntrevistaController |
 | `/adoptante` | adoptante.dashboard | ❌ → login | ✅ | 🚫 403 | Adoptante\DashboardController |
-| `/adoptante/catalogo` | adoptante.catalogo.index | ❌ → login | ✅ | 🚫 403 | Adoptante\CatalogoController |
+| `/adoptante/catalogo` (+ `/{mascota}` detalle) | adoptante.catalogo.* | ❌ → login | ✅ | 🚫 403 | Adoptante\CatalogoController |
 | `/adoptante/solicitudes` (+ `/nueva`) | adoptante.solicitudes.* | ❌ → login | ✅ | 🚫 403 | Adoptante\SolicitudController |
 | `/adoptante/perfil` | adoptante.perfil.* | ❌ → login | ✅ | 🚫 403 | Adoptante\PerfilController |
 
