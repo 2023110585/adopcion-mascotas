@@ -44,6 +44,7 @@ Route::middleware(['auth', 'role:adoptante'])->prefix('adoptante')->name('adopta
     Route::get('/', [Adoptante\DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/catalogo', [Adoptante\CatalogoController::class, 'index'])->name('catalogo.index');
+    Route::get('/catalogo/{mascota}', [Adoptante\CatalogoController::class, 'show'])->name('catalogo.show');
 
     Route::get('/solicitudes', [Adoptante\SolicitudController::class, 'index'])->name('solicitudes.index');
     Route::get('/solicitudes/nueva', [Adoptante\SolicitudController::class, 'create'])->name('solicitudes.create');

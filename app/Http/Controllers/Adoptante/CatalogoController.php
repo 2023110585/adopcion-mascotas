@@ -3,26 +3,28 @@
 namespace App\Http\Controllers\Adoptante;
 
 use App\Http\Controllers\Controller;
+use App\Models\Mascota;
 use Illuminate\Http\Request;
 
 class CatalogoController extends Controller
 {
     public function index(Request $request)
     {
-        // Datos de ejemplo (sin base de datos)
-        $mascotas = [
-            ['nombre' => 'Firulais', 'especie' => 'Perro', 'raza' => 'Mestizo', 'edad' => '2 años', 'estado' => 'Disponible'],
-            ['nombre' => 'Misu', 'especie' => 'Gato', 'raza' => 'Siamés', 'edad' => '1 año', 'estado' => 'Disponible'],
-            ['nombre' => 'Rocky', 'especie' => 'Perro', 'raza' => 'Labrador', 'edad' => '4 años', 'estado' => 'Disponible'],
-            ['nombre' => 'Nube', 'especie' => 'Gato', 'raza' => 'Angora', 'edad' => '3 años', 'estado' => 'Disponible'],
-        ];
-
-        // Filtro (RF08) sobre el arreglo estático, sin consultas a BD.
         $especie = $request->query('especie');
-        if ($especie) {
-            $mascotas = array_values(array_filter($mascotas, fn ($m) => $m['especie'] === $especie));
-        }
+        $buscar = $request->query('buscar');
 
-        return view('adoptante.catalogo.index', compact('mascotas', 'especie'));
+        $mascotas = Mascota::disponibles()
+            ->filtrar($especie, $buscar)
+            ->orderBy('nombre')
+            ->get();
+
+        return view('adoptante.catalogo.index', compact('mascotas', 'especie', 'buscar'));
+    }
+
+    public function show(Mascota $mascota)
+    {
+        $yaSolicito = auth()->user()->solicitudes()->where('mascota_id', $mascota->id)->exists();
+
+        return view('adoptante.catalogo.show', compact('mascota', 'yaSolicito'));
     }
 }

@@ -14,13 +14,15 @@ class PerfilController extends Controller
 
     public function update(Request $request)
     {
-        $request->validate([
+        $datos = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'telefono' => ['nullable', 'digits:9'],
             'direccion' => ['nullable', 'string', 'max:255'],
         ]);
 
+        $request->user()->update($datos);
+
         return redirect()->route('adoptante.perfil.edit')
-            ->with('exito', 'Formulario válido. (En el Hito 1 todavía no se guarda en la base de datos.)');
+            ->with('exito', 'Tus datos fueron actualizados correctamente.');
     }
 }

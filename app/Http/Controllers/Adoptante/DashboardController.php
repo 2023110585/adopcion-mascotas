@@ -3,15 +3,18 @@
 namespace App\Http\Controllers\Adoptante;
 
 use App\Http\Controllers\Controller;
+use App\Models\Mascota;
 
 class DashboardController extends Controller
 {
     public function index()
     {
+        $user = auth()->user();
+
         $resumen = [
-            ['titulo' => 'Mis solicitudes', 'valor' => 2],
-            ['titulo' => 'Entrevistas próximas', 'valor' => 1],
-            ['titulo' => 'Notificaciones nuevas', 'valor' => 3],
+            ['titulo' => 'Mascotas disponibles', 'valor' => Mascota::disponibles()->count()],
+            ['titulo' => 'Mis solicitudes', 'valor' => $user->solicitudes()->count()],
+            ['titulo' => 'Solicitudes pendientes', 'valor' => $user->solicitudes()->where('estado', 'Pendiente')->count()],
         ];
 
         return view('adoptante.dashboard', compact('resumen'));
