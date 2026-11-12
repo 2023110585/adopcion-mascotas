@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    /** Usuarios de PRUEBA (uno por cada tipo de usuario). */
+    /** Usuarios y datos de PRUEBA. */
     public function run(): void
     {
         User::updateOrCreate(['email' => 'admin@adopcion.test'], [
@@ -22,5 +22,7 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('Adoptante12345'),
             'role' => User::ROL_ADOPTANTE,
         ]);
+
+        $this->call(MascotaSeeder::class);
     }
 }
