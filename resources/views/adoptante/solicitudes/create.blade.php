@@ -6,21 +6,21 @@
 <div class="tarjeta">
     <form method="POST" action="{{ route('adoptante.solicitudes.store') }}">
         @csrf
-        <label for="mascota">Mascota</label>
-        <select id="mascota" name="mascota" class="@error('mascota') campo-error @enderror">
+        <label for="mascota_id">Mascota</label>
+        <select id="mascota_id" name="mascota_id" class="@error('mascota_id') campo-error @enderror">
             <option value="">-- Seleccione --</option>
-            @foreach ($mascotas as $op)
-                <option value="{{ $op }}" @selected(old('mascota') === $op)>{{ $op }}</option>
+            @foreach ($mascotas as $m)
+                <option value="{{ $m->id }}" @selected((string) old('mascota_id', $mascotaId) === (string) $m->id)>{{ $m->nombre }} ({{ $m->especie }})</option>
             @endforeach
         </select>
-        @error('mascota') <p class="msg-error">{{ $message }}</p> @enderror
+        @error('mascota_id') <p class="msg-error">{{ $message }}</p> @enderror
 
         <label for="telefono">Teléfono (9 dígitos)</label>
-        <input id="telefono" name="telefono" value="{{ old('telefono') }}" class="@error('telefono') campo-error @enderror">
+        <input id="telefono" name="telefono" value="{{ old('telefono', auth()->user()->telefono) }}" class="@error('telefono') campo-error @enderror">
         @error('telefono') <p class="msg-error">{{ $message }}</p> @enderror
 
         <label for="direccion">Dirección</label>
-        <input id="direccion" name="direccion" value="{{ old('direccion') }}" class="@error('direccion') campo-error @enderror">
+        <input id="direccion" name="direccion" value="{{ old('direccion', auth()->user()->direccion) }}" class="@error('direccion') campo-error @enderror">
         @error('direccion') <p class="msg-error">{{ $message }}</p> @enderror
 
         <label for="vivienda">Tipo de vivienda</label>

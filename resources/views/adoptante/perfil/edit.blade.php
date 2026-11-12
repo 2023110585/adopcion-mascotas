@@ -14,12 +14,12 @@
         <label for="email">Correo (no editable)</label>
         <input id="email" value="{{ auth()->user()->email }}" disabled>
 
-        <label for="telefono">Teléfono</label>
-        <input id="telefono" name="telefono" value="{{ old('telefono') }}" class="@error('telefono') campo-error @enderror">
+        <label for="telefono">Teléfono (9 dígitos)</label>
+        <input id="telefono" name="telefono" value="{{ old('telefono', auth()->user()->telefono) }}" class="@error('telefono') campo-error @enderror">
         @error('telefono') <p class="msg-error">{{ $message }}</p> @enderror
 
         <label for="direccion">Dirección</label>
-        <input id="direccion" name="direccion" value="{{ old('direccion') }}" class="@error('direccion') campo-error @enderror">
+        <input id="direccion" name="direccion" value="{{ old('direccion', auth()->user()->direccion) }}" class="@error('direccion') campo-error @enderror">
         @error('direccion') <p class="msg-error">{{ $message }}</p> @enderror
 
         <p><button class="btn" type="submit">Actualizar</button></p>
