@@ -5,6 +5,20 @@ Lenguaje de Programación III · UDH · Docente: Mg. Omar Sulca Correa
 **Integrante:** Sangama Dávalos, Jheison
 
 Aplicación web en Laravel (patrón MVC) que conecta refugios con personas que quieren adoptar una mascota.
+
+## Requisitos
+PHP ≥ 8.3, Composer, (opcional) Node. Base de datos por defecto: SQLite (no requiere instalar nada). Para MySQL, ajusta `.env` y puedes usar `database/script.sql` cuando esté disponible.
+
+## Instalación
+```bash
+composer install            # si falla por versiones de PHP, usa: composer update
+cp .env.example .env        # (en Windows: copy .env.example .env)
+php artisan key:generate
+php artisan migrate --seed  # si pregunta por crear database.sqlite, responde yes
+php artisan serve           # http://127.0.0.1:8000
+```
+Idioma: en `.env` pon `APP_LOCALE=es`. Pruebas: `php artisan test`.
+
 ## Credenciales de PRUEBA (solo datos de prueba)
 | Tipo | Correo | Contraseña |
 |---|---|---|
