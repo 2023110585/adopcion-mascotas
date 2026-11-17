@@ -2,7 +2,7 @@
 
 Lenguaje de Programación III · UDH · Docente: Mg. Omar Sulca Correa
 
-**Integrantes:** Sangama Dávalos, Jheison · _(agrega aquí al resto del equipo)_
+**Integrantes:** Sangama Dávalos, Jheison
 
 Proyecto Laravel (MVC) con autenticación integrada, vistas Blade sin consultas a BD, navegación por tipo de usuario y paleta de colores.
 ## Credenciales de PRUEBA (solo datos de prueba)
