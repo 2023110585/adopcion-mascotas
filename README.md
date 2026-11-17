@@ -5,20 +5,6 @@ Lenguaje de Programación III · UDH · Docente: Mg. Omar Sulca Correa
 **Integrante:** Sangama Dávalos, Jheison ·
 
 Proyecto Laravel (MVC) con autenticación integrada, vistas Blade sin consultas a BD, navegación por tipo de usuario y paleta de colores.
-
-## Requisitos
-PHP ≥ 8.2, Composer, (opcional) Node. Base de datos por defecto: SQLite (no requiere instalar nada). Para MySQL, ajusta `.env`.
-
-## Instalación
-```bash
-composer install
-cp .env.example .env        # (en Windows: copy .env.example .env)
-php artisan key:generate
-php artisan migrate --seed
-php artisan serve           # http://127.0.0.1:8000
-```
-Idioma: en `.env` pon `APP_LOCALE=es`.
-
 ## Credenciales de PRUEBA (solo datos de prueba)
 | Tipo | Correo | Contraseña |
 |---|---|---|
