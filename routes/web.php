@@ -31,6 +31,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/mascotas', [Admin\MascotaController::class, 'index'])->name('mascotas.index');
     Route::get('/mascotas/crear', [Admin\MascotaController::class, 'create'])->name('mascotas.create');
     Route::post('/mascotas', [Admin\MascotaController::class, 'store'])->name('mascotas.store');
+    Route::get('/mascotas/{mascota}/editar', [Admin\MascotaController::class, 'edit'])->name('mascotas.edit');
+    Route::put('/mascotas/{mascota}', [Admin\MascotaController::class, 'update'])->name('mascotas.update');
+    Route::delete('/mascotas/{mascota}', [Admin\MascotaController::class, 'destroy'])->name('mascotas.destroy');
 
     Route::get('/solicitudes', [Admin\SolicitudController::class, 'index'])->name('solicitudes.index');
 

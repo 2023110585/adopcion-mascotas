@@ -3,17 +3,20 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Mascota;
+use App\Models\Solicitud;
+use App\Models\User;
 
 class DashboardController extends Controller
 {
+    /** Panel del administrador con cifras reales de la base de datos. */
     public function index()
     {
-        // Datos de ejemplo (sin base de datos)
         $resumen = [
-            ['titulo' => 'Mascotas disponibles', 'valor' => 12],
-            ['titulo' => 'Solicitudes pendientes', 'valor' => 5],
-            ['titulo' => 'Entrevistas programadas', 'valor' => 3],
-            ['titulo' => 'Adopciones concretadas', 'valor' => 28],
+            ['titulo' => 'Mascotas disponibles', 'valor' => Mascota::disponibles()->count()],
+            ['titulo' => 'Solicitudes pendientes', 'valor' => Solicitud::where('estado', 'Pendiente')->count()],
+            ['titulo' => 'Adopciones concretadas', 'valor' => Mascota::where('estado', 'Adoptada')->count()],
+            ['titulo' => 'Adoptantes registrados', 'valor' => User::where('role', User::ROL_ADOPTANTE)->count()],
         ];
 
         return view('admin.dashboard', compact('resumen'));
