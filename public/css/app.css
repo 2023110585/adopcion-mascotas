@@ -52,3 +52,12 @@ thead th { background: var(--color-tabla-cabecera); color: var(--color-texto); }
 .centrado { max-width: 460px; margin: 0 auto; }
 .hero { text-align: center; padding: 2.5rem 1rem; }
 .fila-acciones { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+
+/* Hito 3: botones de acción y formularios en línea */
+.btn-sm { padding: .3rem .7rem; font-size: .875rem; }
+.btn-peligro { background: var(--color-error); color: var(--color-texto-sobre-oscuro); }
+.btn-peligro:hover { background: var(--color-error); filter: brightness(.9); }
+.acciones { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
+.acciones form { margin: 0; }
+.detalle dt { font-weight: 700; margin-top: .6rem; }
+.detalle dd { margin: 0; }
