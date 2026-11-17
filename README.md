@@ -4,6 +4,7 @@ Lenguaje de Programación III · UDH · Docente: Mg. Omar Sulca Correa
 
 **Integrante:** Sangama Dávalos, Jheison
 
+<<<<<<< HEAD
 Aplicación web en Laravel (patrón MVC) que conecta refugios con personas que quieren adoptar una mascota.
 
 ## Requisitos
@@ -19,6 +20,9 @@ php artisan serve           # http://127.0.0.1:8000
 ```
 Idioma: en `.env` pon `APP_LOCALE=es`. Pruebas: `php artisan test`.
 
+=======
+Proyecto Laravel (MVC) con autenticación integrada, vistas Blade sin consultas a BD, navegación por tipo de usuario y paleta de colores.
+>>>>>>> origin/main
 ## Credenciales de PRUEBA (solo datos de prueba)
 | Tipo | Correo | Contraseña |
 |---|---|---|
