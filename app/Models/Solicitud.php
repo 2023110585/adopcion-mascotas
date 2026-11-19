@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Solicitud extends Model
 {
@@ -21,5 +22,10 @@ class Solicitud extends Model
     public function mascota(): BelongsTo
     {
         return $this->belongsTo(Mascota::class);
+    }
+
+    public function entrevista(): HasOne
+    {
+        return $this->hasOne(Entrevista::class);
     }
 }
