@@ -36,6 +36,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::delete('/mascotas/{mascota}', [Admin\MascotaController::class, 'destroy'])->name('mascotas.destroy');
 
     Route::get('/solicitudes', [Admin\SolicitudController::class, 'index'])->name('solicitudes.index');
+    Route::get('/solicitudes/{solicitud}', [Admin\SolicitudController::class, 'show'])->name('solicitudes.show');
+    Route::patch('/solicitudes/{solicitud}/aceptar', [Admin\SolicitudController::class, 'aceptar'])->name('solicitudes.aceptar');
+    Route::patch('/solicitudes/{solicitud}/rechazar', [Admin\SolicitudController::class, 'rechazar'])->name('solicitudes.rechazar');
 
     Route::get('/entrevistas', [Admin\EntrevistaController::class, 'index'])->name('entrevistas.index');
     Route::get('/entrevistas/programar', [Admin\EntrevistaController::class, 'create'])->name('entrevistas.create');
