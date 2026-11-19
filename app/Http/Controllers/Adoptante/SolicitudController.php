@@ -10,11 +10,12 @@ use Illuminate\Validation\Rule;
 
 class SolicitudController extends Controller
 {
+    /** Lista las solicitudes del usuario con su entrevista (si ya fue programada). */
     public function index()
     {
         $solicitudes = auth()->user()
             ->solicitudes()
-            ->with('mascota')
+            ->with(['mascota', 'entrevista'])
             ->latest()
             ->get();
 
@@ -29,6 +30,7 @@ class SolicitudController extends Controller
         return view('adoptante.solicitudes.create', compact('mascotas', 'mascotaId'));
     }
 
+    /** Registra la solicitud de adopción del usuario (RF10). */
     public function store(Request $request)
     {
         $user = $request->user();

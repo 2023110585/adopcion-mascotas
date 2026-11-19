@@ -43,6 +43,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/entrevistas', [Admin\EntrevistaController::class, 'index'])->name('entrevistas.index');
     Route::get('/entrevistas/programar', [Admin\EntrevistaController::class, 'create'])->name('entrevistas.create');
     Route::post('/entrevistas', [Admin\EntrevistaController::class, 'store'])->name('entrevistas.store');
+    Route::delete('/entrevistas/{entrevista}', [Admin\EntrevistaController::class, 'destroy'])->name('entrevistas.destroy');
 });
 
 // Módulo ADOPTANTE (solo role = adoptante; otro tipo => 403)
