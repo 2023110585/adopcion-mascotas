@@ -8,14 +8,26 @@
 </div>
 <div class="tarjeta tabla-wrap">
     <table>
-        <thead><tr><th>#</th><th>Adoptante</th><th>Mascota</th><th>Fecha</th><th>Hora</th><th>Tipo</th></tr></thead>
+        <thead><tr><th>Adoptante</th><th>Mascota</th><th>Fecha</th><th>Hora</th><th>Tipo</th><th></th></tr></thead>
         <tbody>
-        @foreach ($entrevistas as $e)
+        @forelse ($entrevistas as $e)
             <tr>
-                <td>{{ $e['id'] }}</td><td>{{ $e['adoptante'] }}</td><td>{{ $e['mascota'] }}</td>
-                <td>{{ $e['fecha'] }}</td><td>{{ $e['hora'] }}</td><td>{{ $e['tipo'] }}</td>
+                <td>{{ $e->solicitud->user->name }}</td>
+                <td>{{ $e->solicitud->mascota->nombre }}</td>
+                <td>{{ $e->fecha->format('d/m/Y') }}</td>
+                <td>{{ $e->hora }}</td>
+                <td>{{ $e->tipo }}</td>
+                <td>
+                    <form method="POST" action="{{ route('admin.entrevistas.destroy', $e) }}" onsubmit="return confirm('¿Cancelar esta entrevista?')">
+                        @csrf
+                        @method('DELETE')
+                        <button class="btn btn-sm btn-peligro" type="submit">Cancelar</button>
+                    </form>
+                </td>
             </tr>
-        @endforeach
+        @empty
+            <tr><td colspan="6">No hay entrevistas programadas.</td></tr>
+        @endforelse
         </tbody>
     </table>
 </div>

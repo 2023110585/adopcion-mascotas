@@ -6,9 +6,17 @@
 <div class="tarjeta">
     <form method="POST" action="{{ route('admin.entrevistas.store') }}">
         @csrf
-        <label for="solicitud">Solicitud (N.º o adoptante)</label>
-        <input id="solicitud" name="solicitud" value="{{ old('solicitud') }}" class="@error('solicitud') campo-error @enderror">
-        @error('solicitud') <p class="msg-error">{{ $message }}</p> @enderror
+        <label for="solicitud_id">Solicitud aceptada</label>
+        <select id="solicitud_id" name="solicitud_id" class="@error('solicitud_id') campo-error @enderror">
+            <option value="">-- Seleccione --</option>
+            @foreach ($solicitudes as $s)
+                <option value="{{ $s->id }}" @selected((string) old('solicitud_id', $solicitudId) === (string) $s->id)>#{{ $s->id }} · {{ $s->user->name }} → {{ $s->mascota->nombre }}</option>
+            @endforeach
+        </select>
+        @error('solicitud_id') <p class="msg-error">{{ $message }}</p> @enderror
+        @if ($solicitudes->isEmpty())
+            <p>No hay solicitudes aceptadas pendientes de entrevista.</p>
+        @endif
 
         <label for="fecha">Fecha</label>
         <input id="fecha" type="date" name="fecha" value="{{ old('fecha') }}" class="@error('fecha') campo-error @enderror">
@@ -27,7 +35,7 @@
         </select>
         @error('tipo') <p class="msg-error">{{ $message }}</p> @enderror
 
-        <label for="observaciones">Observaciones</label>
+        <label for="observaciones">Observaciones (opcional)</label>
         <textarea id="observaciones" name="observaciones" rows="3">{{ old('observaciones') }}</textarea>
         @error('observaciones') <p class="msg-error">{{ $message }}</p> @enderror
 

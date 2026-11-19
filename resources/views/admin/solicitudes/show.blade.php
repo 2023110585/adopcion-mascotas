@@ -41,6 +41,10 @@
                 <button class="btn btn-peligro" type="submit">Rechazar</button>
             </form>
         </div>
+    @elseif ($solicitud->estado === 'Aceptada' && ! $solicitud->entrevista)
+        <a class="btn btn-acento" href="{{ route('admin.entrevistas.create', ['solicitud_id' => $solicitud->id]) }}">Programar entrevista</a>
+    @elseif ($solicitud->entrevista)
+        <p class="alerta alerta-exito">Entrevista: {{ $solicitud->entrevista->fecha->format('d/m/Y') }} a las {{ $solicitud->entrevista->hora }} ({{ $solicitud->entrevista->tipo }}).</p>
     @endif
     <p><a href="{{ route('admin.solicitudes.index') }}">← Volver a solicitudes</a></p>
 </div>
